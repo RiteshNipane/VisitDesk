@@ -1,0 +1,149 @@
+1
+00:00:00,000 --> 00:00:06,000
+This is VisitDesk. Three technicians have
+ten repair visits booked for tomorrow.
+
+2
+00:00:06,000 --> 00:00:12,000
+Four more customers are waiting. Before
+dispatch, we need to know who'll be home.
+
+3
+00:00:12,000 --> 00:00:18,000
+Callers press 1 to confirm, 2
+to cancel, or 3 to reschedule.
+
+4
+00:00:18,000 --> 00:00:24,000
+The agent asks what's wrong, which
+landmark is nearby, and what time works.
+
+5
+00:00:24,000 --> 00:00:30,000
+Isha replies in Hindi. Her AC isn't cooling.
+She's near Shiv Mandir and prefers 5 PM.
+
+6
+00:00:30,000 --> 00:00:36,000
+LangChain and a local Qwen model turn
+her reply into three structured fields.
+
+7
+00:00:36,000 --> 00:00:42,000
+5 PM matches Isha's original booking,
+so the agent confirms her visit.
+
+8
+00:00:42,000 --> 00:00:48,000
+For an inspection, the agent
+quotes ₹299 and cites the guide.
+
+9
+00:00:48,000 --> 00:00:54,000
+But the guide can't price the whole
+repair. That question goes to a person.
+
+10
+00:00:54,000 --> 00:01:00,000
+Now let's run all ten simulated calls
+through the same LangGraph workflow.
+
+11
+00:01:00,000 --> 00:01:06,000
+Two visits are ready. Eight are on hold,
+including two that need human review.
+
+12
+00:01:06,000 --> 00:01:12,000
+When Mira cancels, Aditya gets her
+two o'clock appointment with Sahil.
+
+13
+00:01:12,000 --> 00:01:18,000
+A wrong key and a missed call are
+both logged. Each gets one retry.
+
+14
+00:01:18,000 --> 00:01:24,000
+Look at these two handoffs. The reason
+determines which team gets the call.
+
+15
+00:01:24,000 --> 00:01:30,000
+A burning smell goes straight to urgent
+support, before the model processes anything.
+
+16
+00:01:30,000 --> 00:01:36,000
+Dev asked us to stop calling. His
+appointment stays on the calendar.
+
+17
+00:01:36,000 --> 00:01:42,000
+Kabir confirms, then says he'll be
+away. Should we cancel or reschedule?
+
+18
+00:01:42,000 --> 00:01:48,000
+“After lunch, maybe.” That's too vague,
+so the agent asks for an exact time.
+
+19
+00:01:48,000 --> 00:01:54,000
+All three technicians are busy at nine.
+The agent offers Rohan 5 PM instead.
+
+20
+00:01:54,000 --> 00:02:00,000
+Rohan accepts. He doesn't have
+to repeat the problem or the landmark.
+
+21
+00:02:00,000 --> 00:02:06,000
+His old slot goes to the next person
+in line. Now eleven visits are booked.
+
+22
+00:02:06,000 --> 00:02:12,000
+All ten cases also passed in a separate
+run with PostgreSQL and MongoDB.
+
+23
+00:02:12,000 --> 00:02:18,000
+A unique constraint prevents two bookings
+for the same technician at the same time.
+
+24
+00:02:18,000 --> 00:02:24,000
+This query groups visits by technician.
+Here's Sahil's new two o'clock booking.
+
+25
+00:02:24,000 --> 00:02:30,000
+MongoDB stores the conversation and keypad
+response under a single event ID.
+
+26
+00:02:30,000 --> 00:02:36,000
+Here we can see the wrong key,
+the retry count, and the reason.
+
+27
+00:02:36,000 --> 00:02:42,000
+Filtering for human review returns just two
+cases, the hazard and the unknown price.
+
+28
+00:02:42,000 --> 00:02:48,000
+Both of Rohan's replies are saved.
+Replaying either one won't book him twice.
+
+29
+00:02:48,000 --> 00:02:54,000
+After the move, four visits are ready
+for dispatch. The rest remain on hold.
+
+30
+00:02:54,000 --> 00:03:00,000
+These LangSmith traces show a confirmed visit
+and a conflicting cancellation, safely rejected.

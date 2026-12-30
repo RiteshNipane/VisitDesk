@@ -1,0 +1,183 @@
+{
+  "campaign": "75d199c306c3487e89f12dbf9a0d1db2",
+  "postgresql": {
+    "query": "SELECT c.visit_date, t.name AS technician, s.technician AS tech_id,\n       s.slot, s.customer, u.name, v.status, v.reason\nFROM schedule s\nJOIN campaigns c ON c.id=s.campaign\nJOIN technicians t ON t.campaign=s.campaign AND t.id=s.technician\nJOIN customers u ON u.campaign=s.campaign AND u.id=s.customer\nJOIN visits v ON v.campaign=s.campaign AND v.customer=s.customer\nWHERE s.campaign=:run\nORDER BY s.technician, s.slot",
+    "parameters": {
+      "run": "75d199c306c3487e89f12dbf9a0d1db2"
+    },
+    "rows": [
+      {
+        "visit_date": "2026-12-29",
+        "technician": "Priya Nair",
+        "tech_id": "T1",
+        "slot": "09:00",
+        "customer": "C01",
+        "name": "Aarav Shah",
+        "status": "invalid_key",
+        "reason": "Invalid digit. One retry allowed."
+      },
+      {
+        "visit_date": "2026-12-29",
+        "technician": "Priya Nair",
+        "tech_id": "T1",
+        "slot": "11:00",
+        "customer": "C04",
+        "name": "Leela Iyer",
+        "status": "clarify",
+        "reason": "Time or intent is ambiguous."
+      },
+      {
+        "visit_date": "2026-12-29",
+        "technician": "Priya Nair",
+        "tech_id": "T1",
+        "slot": "14:00",
+        "customer": "C07",
+        "name": "Neha Joshi",
+        "status": "handoff",
+        "reason": "No reliable answer in the service guide."
+      },
+      {
+        "visit_date": "2026-12-29",
+        "technician": "Priya Nair",
+        "tech_id": "T1",
+        "slot": "17:00",
+        "customer": "C10",
+        "name": "Isha Sen",
+        "status": "confirmed",
+        "reason": "Requested time matches the reserved slot."
+      },
+      {
+        "visit_date": "2026-12-29",
+        "technician": "Aman Rao",
+        "tech_id": "T2",
+        "slot": "09:00",
+        "customer": "C02",
+        "name": "Nisha Rao",
+        "status": "no_answer",
+        "reason": "No answer. One manual retry queued."
+      },
+      {
+        "visit_date": "2026-12-29",
+        "technician": "Aman Rao",
+        "tech_id": "T2",
+        "slot": "11:00",
+        "customer": "C05",
+        "name": "Rohan Jain",
+        "status": "slot_full",
+        "reason": "09:00 unavailable. Original reservation retained."
+      },
+      {
+        "visit_date": "2026-12-29",
+        "technician": "Aman Rao",
+        "tech_id": "T2",
+        "slot": "14:00",
+        "customer": "C08",
+        "name": "Dev Patel",
+        "status": "opt_out",
+        "reason": "Stop-call request recorded. No more calls."
+      },
+      {
+        "visit_date": "2026-12-29",
+        "technician": "Sahil Jain",
+        "tech_id": "T3",
+        "slot": "09:00",
+        "customer": "C03",
+        "name": "Kabir Das",
+        "status": "clarify",
+        "reason": "Customer is now unavailable. Confirmation paused."
+      },
+      {
+        "visit_date": "2026-12-29",
+        "technician": "Sahil Jain",
+        "tech_id": "T3",
+        "slot": "11:00",
+        "customer": "C06",
+        "name": "Sara Khan",
+        "status": "urgent",
+        "reason": "Possible appliance hazard. Urgent human review required."
+      },
+      {
+        "visit_date": "2026-12-29",
+        "technician": "Sahil Jain",
+        "tech_id": "T3",
+        "slot": "14:00",
+        "customer": "C11",
+        "name": "Aditya Paul",
+        "status": "promoted",
+        "reason": "First pre-approved customer in the queue"
+      }
+    ]
+  },
+  "mongodb": {
+    "collection": "visitdesk.calls",
+    "sample": {
+      "_id": "75d199c306c3487e89f12dbf9a0d1db2:demo-01",
+      "campaign": "75d199c306c3487e89f12dbf9a0d1db2",
+      "customer": "C01",
+      "revision": 1,
+      "timestamp": "2026-12-28T22:24:31.837892+05:30",
+      "event": {
+        "customer": "C01",
+        "key": "7",
+        "text": "",
+        "event_id": "demo-01"
+      },
+      "decision": {
+        "status": "invalid_key",
+        "reason": "Invalid digit. One retry allowed.",
+        "reply": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "human": false,
+        "alternatives": [],
+        "promoted": null,
+        "technician": null,
+        "slot": null
+      },
+      "key": "7",
+      "transcript": [
+        {
+          "agent": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+        },
+        {
+          "customer": "7"
+        },
+        {
+          "agent": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+        }
+      ],
+      "details": {},
+      "steps": [
+        "calling",
+        "decision",
+        "persist"
+      ],
+      "attempts": 1,
+      "faq": null,
+      "engine": "ollama",
+      "intent": "invalid_key"
+    },
+    "filter": {
+      "campaign": "75d199c306c3487e89f12dbf9a0d1db2",
+      "decision.human": true
+    },
+    "projection": {
+      "customer": 1,
+      "decision.reason": 1
+    },
+    "matches": [
+      {
+        "_id": "75d199c306c3487e89f12dbf9a0d1db2:demo-06",
+        "customer": "C06",
+        "decision": {
+          "reason": "Possible appliance hazard. Urgent human review required."
+        }
+      },
+      {
+        "_id": "75d199c306c3487e89f12dbf9a0d1db2:demo-07",
+        "customer": "C07",
+        "decision": {
+          "reason": "No reliable answer in the service guide."
+        }
+      }
+    ]
+  }
+}

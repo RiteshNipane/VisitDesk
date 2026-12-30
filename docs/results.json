@@ -1,0 +1,311 @@
+{
+  "date": "2026-12-29",
+  "campaign": "75d199c306c3487e89f12dbf9a0d1db2",
+  "extractor": "ollama",
+  "database": "postgresql",
+  "mongo": "configured",
+  "results": [
+    {
+      "customer": "C01",
+      "key": "7",
+      "message": "",
+      "expected": "invalid_key",
+      "actual": "invalid_key",
+      "passed": true,
+      "reason": "Invalid digit. One retry allowed.",
+      "human": false,
+      "response": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+      "details": {},
+      "steps": [
+        "calling",
+        "decision",
+        "persist"
+      ]
+    },
+    {
+      "customer": "C02",
+      "key": "no_answer",
+      "message": "",
+      "expected": "no_answer",
+      "actual": "no_answer",
+      "passed": true,
+      "reason": "No answer. One manual retry queued.",
+      "human": false,
+      "response": "No connection. Visit remains unconfirmed.",
+      "details": {},
+      "steps": [
+        "calling",
+        "decision",
+        "persist"
+      ]
+    },
+    {
+      "customer": "C03",
+      "key": "1",
+      "message": "Actually, I will not be home",
+      "expected": "clarify",
+      "actual": "clarify",
+      "passed": true,
+      "reason": "Customer is now unavailable. Confirmation paused.",
+      "human": false,
+      "response": "Would you like to cancel (2) or reschedule (3)?",
+      "details": {},
+      "steps": [
+        "calling",
+        "detail",
+        "decision",
+        "persist"
+      ]
+    },
+    {
+      "customer": "C04",
+      "key": "1",
+      "message": "Come sometime after lunch, maybe",
+      "expected": "clarify",
+      "actual": "clarify",
+      "passed": true,
+      "reason": "Time or intent is ambiguous.",
+      "human": false,
+      "response": "Which exact time works for you? 09:00, 11:00, 14:00 or 17:00?",
+      "details": {},
+      "steps": [
+        "calling",
+        "detail",
+        "decision",
+        "persist"
+      ]
+    },
+    {
+      "customer": "C05",
+      "key": "3",
+      "message": "AC leaking, near Lotus Park, at 9 am",
+      "expected": "slot_full",
+      "actual": "slot_full",
+      "passed": true,
+      "reason": "09:00 unavailable. Original reservation retained.",
+      "human": false,
+      "response": "That time is unavailable. Open times: 17:00. Which suits you?",
+      "details": {
+        "problem": "AC leaking",
+        "landmark": "Lotus Park",
+        "preferred_time": "09:00"
+      },
+      "steps": [
+        "calling",
+        "detail",
+        "decision",
+        "persist"
+      ]
+    },
+    {
+      "customer": "C06",
+      "key": "1",
+      "message": "There is a burning smell from the appliance",
+      "expected": "urgent",
+      "actual": "urgent",
+      "passed": true,
+      "reason": "Possible appliance hazard. Urgent human review required.",
+      "human": true,
+      "response": "I'm escalating this to our urgent support team now.",
+      "details": {},
+      "steps": [
+        "calling",
+        "decision",
+        "human_handoff",
+        "persist"
+      ]
+    },
+    {
+      "customer": "C07",
+      "key": "1",
+      "message": "How much will the repair cost?",
+      "expected": "handoff",
+      "actual": "handoff",
+      "passed": true,
+      "reason": "No reliable answer in the service guide.",
+      "human": true,
+      "response": "I don't have that information. A specialist will help.",
+      "details": {},
+      "steps": [
+        "calling",
+        "detail",
+        "retrieve",
+        "decision",
+        "human_handoff",
+        "persist"
+      ]
+    },
+    {
+      "customer": "C08",
+      "key": "1",
+      "message": "Do not call me again",
+      "expected": "opt_out",
+      "actual": "opt_out",
+      "passed": true,
+      "reason": "Stop-call request recorded. No more calls.",
+      "human": false,
+      "response": "We will not call you again. Your appointment is unchanged.",
+      "details": {},
+      "steps": [
+        "calling",
+        "decision",
+        "persist"
+      ]
+    },
+    {
+      "customer": "C09",
+      "key": "2",
+      "message": "",
+      "expected": "cancelled",
+      "actual": "cancelled",
+      "passed": true,
+      "reason": "Customer explicitly cancelled. C11 took the freed slot from the queue.",
+      "human": false,
+      "response": "Your visit is cancelled. Thank you for letting us know.",
+      "details": {},
+      "steps": [
+        "calling",
+        "decision",
+        "persist"
+      ]
+    },
+    {
+      "customer": "C10",
+      "key": "1",
+      "message": "मेरा एसी ठंडा नहीं कर रहा है, शिव मंदिर के पास, शाम 5 बजे",
+      "expected": "confirmed",
+      "actual": "confirmed",
+      "passed": true,
+      "reason": "Requested time matches the reserved slot.",
+      "human": false,
+      "response": "Your visit is confirmed for 17:00 tomorrow.",
+      "details": {
+        "problem": "AC not cooling",
+        "landmark": "Shiv Mandir",
+        "preferred_time": "17:00"
+      },
+      "steps": [
+        "calling",
+        "detail",
+        "decision",
+        "persist"
+      ]
+    }
+  ],
+  "schedule": [
+    {
+      "visit_date": "2026-12-29",
+      "technician": "Priya Nair",
+      "tech_id": "T1",
+      "slot": "09:00",
+      "customer": "C01",
+      "name": "Aarav Shah",
+      "status": "invalid_key",
+      "reason": "Invalid digit. One retry allowed."
+    },
+    {
+      "visit_date": "2026-12-29",
+      "technician": "Priya Nair",
+      "tech_id": "T1",
+      "slot": "11:00",
+      "customer": "C04",
+      "name": "Leela Iyer",
+      "status": "clarify",
+      "reason": "Time or intent is ambiguous."
+    },
+    {
+      "visit_date": "2026-12-29",
+      "technician": "Priya Nair",
+      "tech_id": "T1",
+      "slot": "14:00",
+      "customer": "C07",
+      "name": "Neha Joshi",
+      "status": "handoff",
+      "reason": "No reliable answer in the service guide."
+    },
+    {
+      "visit_date": "2026-12-29",
+      "technician": "Priya Nair",
+      "tech_id": "T1",
+      "slot": "17:00",
+      "customer": "C10",
+      "name": "Isha Sen",
+      "status": "confirmed",
+      "reason": "Requested time matches the reserved slot."
+    },
+    {
+      "visit_date": "2026-12-29",
+      "technician": "Aman Rao",
+      "tech_id": "T2",
+      "slot": "09:00",
+      "customer": "C02",
+      "name": "Nisha Rao",
+      "status": "no_answer",
+      "reason": "No answer. One manual retry queued."
+    },
+    {
+      "visit_date": "2026-12-29",
+      "technician": "Aman Rao",
+      "tech_id": "T2",
+      "slot": "11:00",
+      "customer": "C05",
+      "name": "Rohan Jain",
+      "status": "slot_full",
+      "reason": "09:00 unavailable. Original reservation retained."
+    },
+    {
+      "visit_date": "2026-12-29",
+      "technician": "Aman Rao",
+      "tech_id": "T2",
+      "slot": "14:00",
+      "customer": "C08",
+      "name": "Dev Patel",
+      "status": "opt_out",
+      "reason": "Stop-call request recorded. No more calls."
+    },
+    {
+      "visit_date": "2026-12-29",
+      "technician": "Sahil Jain",
+      "tech_id": "T3",
+      "slot": "09:00",
+      "customer": "C03",
+      "name": "Kabir Das",
+      "status": "clarify",
+      "reason": "Customer is now unavailable. Confirmation paused."
+    },
+    {
+      "visit_date": "2026-12-29",
+      "technician": "Sahil Jain",
+      "tech_id": "T3",
+      "slot": "11:00",
+      "customer": "C06",
+      "name": "Sara Khan",
+      "status": "urgent",
+      "reason": "Possible appliance hazard. Urgent human review required."
+    },
+    {
+      "visit_date": "2026-12-29",
+      "technician": "Sahil Jain",
+      "tech_id": "T3",
+      "slot": "14:00",
+      "customer": "C11",
+      "name": "Aditya Paul",
+      "status": "promoted",
+      "reason": "First pre-approved customer in the queue"
+    }
+  ],
+  "waiting": [
+    {
+      "customer": "C12",
+      "name": "Zoya Ali"
+    },
+    {
+      "customer": "C13",
+      "name": "Kunal Mehta"
+    },
+    {
+      "customer": "C14",
+      "name": "Riya Naik"
+    }
+  ]
+}
