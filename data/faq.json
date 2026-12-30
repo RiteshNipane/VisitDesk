@@ -1,0 +1,9 @@
+[
+  {"id":"fees-01","topics":["inspection","visit fee","visit charge","diagnostic","जांच","जाँच","विजिट","visit ka","checking"],"answer":"The inspection fee is ₹299. Parts and repairs are quoted separately.","hi":"जाँच शुल्क ₹299 है। पुर्जों और मरम्मत का खर्च अलग है।"},
+  {"id":"fees-02","topics":["ac cleaning","ac servicing","ac service","एसी की सफाई","एसी सर्विस"],"answer":"Standard AC cleaning costs ₹599, excluding parts.","hi":"एसी की सामान्य सफाई ₹599 है। पुर्जे अलग हैं।"},
+  {"id":"fees-03","topics":["installation","install a washing machine","इंस्टॉलेशन"],"answer":"Washing machine installation is ₹499 for labour only.","hi":"वॉशिंग मशीन लगाने का मेहनताना ₹499 है।"},
+  {"id":"policy-01","topics":["cancellation","cancel fee","cancel charge","cancel my visit","रद्द"],"answer":"Cancellation before dispatch is free. Press 2 to cancel.","hi":"तकनीशियन के निकलने से पहले रद्द करना मुफ्त है। रद्द करने के लिए 2 दबाएँ।"},
+  {"id":"policy-02","topics":["reschedule","move my visit","change my slot","समय बदल"],"answer":"Press 3 and request a new time. We keep the original reservation until a replacement is secured.","hi":"3 दबाएँ और नया समय बताएँ। नया समय मिलने तक पुरानी बुकिंग बनी रहेगी।"},
+  {"id":"policy-03","topics":["hours","work timings","open","working time","कितने बजे"],"answer":"Visits start at 09:00, 11:00, 14:00 and 17:00 IST, subject to availability.","hi":"उपलब्धता के अनुसार समय 09:00, 11:00, 14:00 और 17:00 है।"},
+  {"id":"policy-04","topics":["labour warranty","service warranty","काम की वारंटी"],"answer":"Workmanship is covered for 30 days. Replacement parts have separate terms.","hi":"काम की वारंटी 30 दिनों की है। पुर्जों की शर्तें अलग हैं।"}
+]

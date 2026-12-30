@@ -1,0 +1,10 @@
+{"input":"AC leaking, near Rose Park, at 5 pm","output":{"problem":"AC leaking","landmark":"Rose Park","preferred_time":"17:00","intent":"details"}}
+{"input":"फ्रिज ठंडा नहीं हो रहा, शिव मंदिर के पास, सुबह 9 बजे","output":{"problem":"फ्रिज ठंडा नहीं हो रहा","landmark":"शिव मंदिर","preferred_time":"09:00","intent":"details"}}
+{"input":"Washing machine not draining, beside City Mall, 11:00","output":{"problem":"Washing machine not draining","landmark":"City Mall","preferred_time":"11:00","intent":"details"}}
+{"input":"मेरा एसी बंद है, स्कूल के पास, दोपहर 2 बजे","output":{"problem":"मेरा एसी बंद है","landmark":"स्कूल","preferred_time":"14:00","intent":"details"}}
+{"input":"Fridge is noisy, near Hill Road","output":{"problem":"Fridge is noisy","landmark":"Hill Road","preferred_time":null,"intent":"details"}}
+{"input":"Actually I will not be home","output":{"problem":null,"landmark":null,"preferred_time":null,"intent":"unavailable"}}
+{"input":"शायद दोपहर के बाद","output":{"problem":null,"landmark":null,"preferred_time":null,"intent":"unclear"}}
+{"input":"There is a burning smell","output":{"problem":null,"landmark":null,"preferred_time":null,"intent":"urgent"}}
+{"input":"मुझे कॉल मत करो","output":{"problem":null,"landmark":null,"preferred_time":null,"intent":"opt_out"}}
+{"input":"What is the inspection fee?","output":{"problem":null,"landmark":null,"preferred_time":null,"intent":"question"}}
