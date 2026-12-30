@@ -1,0 +1,144 @@
+{
+  "hosted": true,
+  "event": {
+    "customer": "C10",
+    "key": "1",
+    "text": "AC leaking, near Rose Park, at 5 pm",
+    "event_id": "trace-1"
+  },
+  "root": {
+    "id": "01a2bbf0-4b06-715b-b100-4968b2971604",
+    "name": "VisitDesk confirmed",
+    "type": "chain",
+    "start": "2026-12-28T09:16:56.965836+00:00",
+    "end": "2026-12-28T09:17:01.735052+00:00",
+    "error": null,
+    "children": [
+      {
+        "id": "01a2bbf0-4b08-7638-8e0b-8b229d180fa1",
+        "name": "calling",
+        "type": "chain",
+        "start": "2026-12-28T09:16:56.967921+00:00",
+        "end": "2026-12-28T09:16:56.970661+00:00",
+        "error": null,
+        "children": [
+          {
+            "id": "01a2bbf0-4b0a-71b6-a1a4-7b6889c9a80b",
+            "name": "RunnableCallable",
+            "type": "chain",
+            "start": "2026-12-28T09:16:56.970661+00:00",
+            "end": "2026-12-28T09:16:56.970661+00:00",
+            "error": null,
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "01a2bbf0-4b0b-702a-932e-90548ebb0a34",
+        "name": "detail",
+        "type": "chain",
+        "start": "2026-12-28T09:16:56.970661+00:00",
+        "end": "2026-12-28T09:17:01.729158+00:00",
+        "error": null,
+        "children": [
+          {
+            "id": "01a2bbf0-4b0b-702a-932e-905506bb2969",
+            "name": "RunnableSequence",
+            "type": "chain",
+            "start": "2026-12-28T09:16:56.971662+00:00",
+            "end": "2026-12-28T09:17:01.728619+00:00",
+            "error": null,
+            "children": [
+              {
+                "id": "01a2bbf0-4b0c-75bd-9bc4-d125cac55c1e",
+                "name": "ChatPromptTemplate",
+                "type": "prompt",
+                "start": "2026-12-28T09:16:56.971662+00:00",
+                "end": "2026-12-28T09:16:56.971662+00:00",
+                "error": null,
+                "children": []
+              },
+              {
+                "id": "01a2bbf0-4b0c-75bd-9bc4-d12676efbb2e",
+                "name": "ChatOpenAI",
+                "type": "llm",
+                "start": "2026-12-28T09:16:56.972661+00:00",
+                "end": "2026-12-28T09:17:01.727487+00:00",
+                "error": null,
+                "children": []
+              },
+              {
+                "id": "01a2bbf0-5d9f-72a7-ae37-852b2782d86d",
+                "name": "_check_refusal",
+                "type": "chain",
+                "start": "2026-12-28T09:17:01.727487+00:00",
+                "end": "2026-12-28T09:17:01.728056+00:00",
+                "error": null,
+                "children": []
+              },
+              {
+                "id": "01a2bbf0-5da0-7742-b35d-12a751c65ef4",
+                "name": "RunnableLambda",
+                "type": "chain",
+                "start": "2026-12-28T09:17:01.728056+00:00",
+                "end": "2026-12-28T09:17:01.728619+00:00",
+                "error": null,
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "01a2bbf0-5da1-76e4-8aea-a58b877ed745",
+            "name": "RunnableCallable",
+            "type": "chain",
+            "start": "2026-12-28T09:17:01.729158+00:00",
+            "end": "2026-12-28T09:17:01.729158+00:00",
+            "error": null,
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "01a2bbf0-5da1-76e4-8aea-a58cc3f6c20d",
+        "name": "decision",
+        "type": "chain",
+        "start": "2026-12-28T09:17:01.729685+00:00",
+        "end": "2026-12-28T09:17:01.729685+00:00",
+        "error": null,
+        "children": [
+          {
+            "id": "01a2bbf0-5da1-76e4-8aea-a58d2f28adc7",
+            "name": "RunnableCallable",
+            "type": "chain",
+            "start": "2026-12-28T09:17:01.729685+00:00",
+            "end": "2026-12-28T09:17:01.729685+00:00",
+            "error": null,
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "01a2bbf0-5da2-7739-abe2-56cce00df2d5",
+        "name": "persist",
+        "type": "chain",
+        "start": "2026-12-28T09:17:01.730206+00:00",
+        "end": "2026-12-28T09:17:01.735052+00:00",
+        "error": null,
+        "children": []
+      }
+    ]
+  },
+  "outcome": {
+    "status": "confirmed",
+    "reason": "Requested time matches the reserved slot.",
+    "reply": "Your visit is confirmed for 17:00 tomorrow.",
+    "human": false,
+    "alternatives": [],
+    "promoted": null,
+    "technician": "T1",
+    "slot": "17:00"
+  },
+  "url": "https://aws.smith.langchain.com/public/5f43a86c-c4b0-4a13-b0e6-703ec004e2a9/r",
+  "status": "success",
+  "recording": "Captured locally during a LangGraph execution. Imported mock input, outcome, span names, timings and error details into LangSmith."
+}

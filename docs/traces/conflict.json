@@ -1,0 +1,32 @@
+{
+  "hosted": true,
+  "event": {
+    "customer": "C10",
+    "key": "2",
+    "text": "",
+    "event_id": "trace-1"
+  },
+  "root": {
+    "id": "01a2bbf0-5da8-750f-bd46-d3af9ceb5bf1",
+    "name": "VisitDesk conflict",
+    "type": "chain",
+    "start": "2026-12-28T09:17:01.736058+00:00",
+    "end": "2026-12-28T09:17:01.746057+00:00",
+    "error": "Conflict('Event ID was reused with different input')",
+    "children": [
+      {
+        "id": "01a2bbf0-5da9-736d-a0c8-0abaa6d4578c",
+        "name": "calling",
+        "type": "chain",
+        "start": "2026-12-28T09:17:01.737057+00:00",
+        "end": "2026-12-28T09:17:01.741059+00:00",
+        "error": "Conflict('Event ID was reused with different input')",
+        "children": []
+      }
+    ]
+  },
+  "outcome": "Conflict: event ID reused",
+  "url": "https://aws.smith.langchain.com/public/7a0084a8-ac80-4efd-a1f0-3bae77b8d458/r",
+  "status": "error",
+  "recording": "Captured locally during a LangGraph execution. Imported mock input, outcome, span names, timings and error details into LangSmith."
+}
