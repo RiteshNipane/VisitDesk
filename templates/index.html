@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,"><title>VisitDesk · Repair operations</title><link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#2856d8"/><path d="M8 11l9 15 11-18M8 20l4 6" stroke="white" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>VisitDesk</div>
+  <nav aria-label="Workspace">
+    <button data-screen="day" class="on">Schedule</button>
+    <button data-screen="call">Call simulator</button>
+    <button data-screen="logs">Decisions</button>
+    <button data-screen="data">Data inspector</button>
+  </nav>
+  <div class="engine"><i></i> {{ mode|upper }} · SIMULATION</div>
+</div></header>
+<main class="wrap">
+<div class="headline"><div><div class="kicker" id="date">TOMORROW</div><h1 id="heading">Repair schedule</h1></div>
+<div class="actions"><button class="btn" id="fresh">New day</button><button class="primary btn" id="batch">▶ &nbsp;Run 10 calls</button></div></div>
+<div id="notice" role="status" hidden></div>
+<section id="day">
+  <div class="stats" id="stats"></div>
+  <div class="layout">
+    <div class="card"><div class="title"><h2>Technician timetable</h2><span class="muted">IST &nbsp; / &nbsp; 3 technicians</span></div>
+    <div class="tablebox"><table id="calendar"></table></div>
+    <div class="foot">Select any original booking to open its conversation. Only confirmed, moved and waitlist bookings are ready for dispatch.</div></div>
+    <aside><div class="card"><div class="title"><h2>Waiting list</h2><span class="pill blue" id="waitnum"></span></div><div id="waiting"></div></div>
+    <div class="card"><div class="title"><h2>Human review</h2><span class="pill red" id="reviewnum"></span></div><div id="review"></div></div></aside>
+  </div>
+</section>
+<section id="call" hidden>
+  <div class="layout call">
+    <div class="card">
+    <div class="title"><h2>Simulate a call</h2><select id="customer" aria-label="Customer"></select></div>
+    <div class="pad">
+    <div id="conversation"></div>
+    <div class="sound"><button id="listen" class="link">▷ &nbsp;Read latest prompt</button><span class="muted" id="speechState"></span></div>
+    <div class="choices" id="keypad"><button data-key="1"><b>1</b>Confirm</button><button data-key="2"><b>2</b>Cancel</button><button data-key="3"><b>3</b>Move</button><button data-key="7">Wrong key · 7</button><button data-key="no_answer">No answer</button></div>
+    <label for="message">Customer reply <span class="muted"> · English / हिन्दी</span></label>
+    <textarea id="message" rows="3" maxlength="800" placeholder="Type a reply, or choose an example below"></textarea>
+    <div class="examples"><button data-example="AC leaking, near Rose Park, at 5 pm">English</button><button data-example="मेरा एसी ठंडा नहीं कर रहा है, शिव मंदिर के पास, शाम 5 बजे">हिन्दी</button><button data-example="How much is the inspection fee?">Visit fee</button><button data-example="How much will the repair cost?">Unknown cost</button><button data-example="There's a burning smell">Urgent</button></div>
+    <div class="bottom"><button class="link" id="dictate">Dictate reply</button><select id="lang" aria-label="Speech language"><option value="en-IN">English</option><option value="hi-IN">हिन्दी</option></select><button class="btn primary" id="send">Send reply →</button></div>
+    </div></div>
+    <aside><div class="card"><div class="title"><h2>Agent decision</h2><span id="outcome"></span></div><div class="pad" id="detail"></div></div>
+      <div class="card"><div class="title"><h2>Extracted fields</h2><span class="muted">JSON</span></div><pre id="fields"></pre></div>
+    </aside>
+  </div>
+</section>
+<section id="logs" hidden>
+  <div class="card"><div class="title"><h2>Event history</h2><div class="filters"><button data-filter="all" class="on">All events</button><button data-filter="human">Human handoffs</button></div></div>
+  <div class="tablebox"><table id="events"></table></div></div>
+</section>
+<section id="data" hidden>
+  <div class="card"><div class="title"><h2 id="source">Storage</h2><div class="filters"><button data-view="schema">Schema</button><button data-view="sql" class="on">Schedule query</button><button data-view="mongo">Call document</button><button data-view="find">Human query</button></div></div>
+    <div id="inspect"></div></div>
+</section>
+<footer><span id="engine"></span><span>Mock data only &nbsp; / &nbsp; No phone calls placed</span></footer>
+</main>
+<script id="config" type="application/json">{{ dict(menu=menu,techs=techs,slots=slots,schema=schema,query=query)|tojson }}</script>
+<script src="/static/app.js"></script>
+</body></html>
