@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.working/
+.pytest_cache/
+*.log
+*.sqlite*
+.idea/
+.vscode/
+.DS_Store
+.env.*
+!.env.example
+*.env
+*secret*
+node_modules/
